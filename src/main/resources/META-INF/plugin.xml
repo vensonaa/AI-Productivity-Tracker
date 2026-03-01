@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.ailoctracker.plugin</id>
+    <name>AI LOC Tracker</name>
+    <vendor email="support@ailoctracker.com" url="https://ailoctracker.com">AI LOC Tracker</vendor>
+    <version>1.0.0</version>
+
+    <description><![CDATA[
+        <b>AI LOC Tracker</b> - Track AI-generated vs manually written lines of code.<br/><br/>
+        <ul>
+            <li>Automatically detects GitHub Copilot suggestions accepted by the developer</li>
+            <li>Tracks manual lines of code written by the developer</li>
+            <li>Provides a real-time dashboard with statistics per file and project-wide</li>
+            <li>Persistent storage of LOC data across IDE sessions</li>
+            <li>Tool window with charts and breakdowns</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window -->
+        <toolWindow
+            id="AI LOC Tracker"
+            anchor="bottom"
+            factoryClass="com.ailoctracker.ui.LocTrackerToolWindowFactory"
+            icon="/icons/plugin_icon.svg"/>
+
+        <!-- Project Service -->
+        <projectService
+            serviceImplementation="com.ailoctracker.services.LocTrackerService"/>
+
+        <!-- Application Service -->
+        <applicationService
+            serviceImplementation="com.ailoctracker.services.LocPersistenceService"/>
+
+        <!-- Status Bar Widget -->
+        <statusBarWidgetFactory
+            id="AiLocStatusBar"
+            implementation="com.ailoctracker.ui.LocStatusBarWidgetFactory"
+            order="last"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener
+            class="com.ailoctracker.listeners.EditorDocumentListener"
+            topic="com.intellij.openapi.project.ProjectManagerListener"/>
+    </applicationListeners>
+
+    <actions>
+        <group id="AiLocTracker.Menu" text="AI LOC Tracker" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="AiLocTracker.ShowStats"
+                    class="com.ailoctracker.ui.ShowStatsAction"
+                    text="Show LOC Statistics"
+                    description="Show AI vs Manual LOC statistics"/>
+            <action id="AiLocTracker.ResetStats"
+                    class="com.ailoctracker.ui.ResetStatsAction"
+                    text="Reset Statistics"
+                    description="Reset all LOC tracking data"/>
+        </group>
+    </actions>
+</idea-plugin>

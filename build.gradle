@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.17.2'
+}
+
+group = 'com.ailoctracker'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+intellij {
+    version = '2023.3.2'
+    type = 'IC'  // IntelliJ IDEA Community Edition
+    plugins = ['com.intellij.java']
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+patchPluginXml {
+    sinceBuild = '233'
+    untilBuild = '253.*'
+}
+
+runIde {
+    autoReloadPlugins = true
+}
